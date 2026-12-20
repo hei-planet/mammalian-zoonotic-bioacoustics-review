@@ -14,7 +14,7 @@ Chiroptera,Precision,3,86.26,9.2364,80.44,96.91
 Chiroptera,Recall,3,81.9633,14.8486,66.29,95.82
 Chiroptera,Specificity,1,95.81,,95.81,95.81
 Chiroptera,F1 Score,4,85.44,13.0654,69.11,96.2
-Primates,Accuracy,4,98.7525,1.8524,96.0,99.99
+Primates,Accuracy,4,96.34,4.5758,90.0,99.99
 Primates,Precision,6,84.3367,15.6574,55.72,100.0
 Primates,Recall,6,85.5483,13.4713,71.0,99.87
 Primates,Specificity,3,99.6967,0.2909,99.42,100.0

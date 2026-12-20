@@ -88,7 +88,7 @@ To regenerate just Supplementary G after installing notebook dependencies:
 .venv/bin/python scripts/performance.py
 ```
 
-Outputs: `results/figures/supplementary_g/supplementary_g_performance_heatmap.png`, `.pdf`, and `performance_by_order.csv`. The same figure is also produced at the end of `03_results_and_figures.ipynb`. Both Dufourq (2022) datasets are retained. The corrected metrics and metric-specific averaging/context notes are in `data/processed/study_extraction.csv`. Missing or non-comparable aggregates are not imputed; the plot marks Ruan (manual post-processing), Batist (recalculated validation metrics with conflicting reported accuracy), and Manriquez (emotional-valence classification, pending eligibility review). The descriptive summaries exclude the multiple-order entry and are not directly comparable between models.
+Outputs: `results/figures/supplementary_g/supplementary_g_performance_heatmap.png`, `.pdf`, and `performance_by_order.csv`. The same figure is also produced at the end of `03_results_and_figures.ipynb`. Both Dufourq (2022) datasets are retained. The corrected metrics and metric-specific averaging/context notes are in `data/processed/study_extraction.csv`. Missing or non-comparable aggregates are not imputed; the plot marks Ruan (manual post-processing), Batist (author-reported 90% accuracy retained despite the validation matrix implying 99.65%; precision, recall and specificity recalculated), Jeantet (daytime-recording F1), and Manriquez (emotional-valence classification, pending eligibility review). The descriptive summaries exclude the multiple-order entry and are not directly comparable between models.
 
 ### 3. Optional IUCN conservation-status plots
 

@@ -10,6 +10,7 @@ from statistics import mean, stdev
 ROOT = Path(__file__).resolve().parents[1]
 METRICS = ['Accuracy', 'Precision', 'Recall', 'Specificity', 'F1 Score', 'UAR']
 ORDERS = ['Primates', 'Chiroptera', 'Artiodactyls', 'Carnivora', 'Rodentia', 'Multiple orders']
+JEANTET = '10.1016/j.ecoinf.2023.102256'
 RUAN = '10.1016/j.apacoust.2022.108939'
 BATIST = '10.1002/ajp.23599'
 MANRIQUEZ = '10.1080/09524622.2024.2354468'
@@ -83,9 +84,9 @@ def plot_heatmap(rows):
     cmap.set_bad('#f1f1f1')
     norm = Normalize(vmin=vmin, vmax=100)
     fig, ax = plt.subplots(figsize=(11, max(8, len(rows) * 0.39 + 1.6)))
-    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.17)
+    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.20)
     image = ax.imshow(values, cmap=cmap, norm=norm, aspect='auto')
-    notes = {RUAN: '*', BATIST: '†', MANRIQUEZ: '‡'}
+    notes = {JEANTET: '¶', RUAN: '*', BATIST: '†', MANRIQUEZ: '‡'}
     labels = [r['label'] + notes.get(r['DOI/Link'].split('doi.org/')[-1].lower(), '') for r in rows]
     ax.set_xticks(range(len(METRICS)), METRICS)
     ax.set_yticks(range(len(rows)), labels)
@@ -118,10 +119,11 @@ def plot_heatmap(rows):
     cbar = fig.colorbar(image, ax=ax, shrink=.60, pad=.025)
     cbar.set_label('Performance value (%)')
     cbar.outline.set_visible(False)
-    fig.text(.04, .100, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
-    fig.text(.04, .077, '† Recalculated validation confusion-matrix metrics; published accuracy conflicts with the matrix.', fontsize=9)
-    fig.text(.04, .054, '‡ Emotional-valence classification, not species classification; retained pending eligibility review.', fontsize=9)
-    fig.text(.04, .031, '§ Review-calculated from published class results/matrices; macro unless accuracy. See metric notes.', fontsize=9)
+    fig.text(.04, .123, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
+    fig.text(.04, .100, '† Published accuracy (90%); Table 3 implies 99.65%. Precision, recall and specificity recalculated.', fontsize=9)
+    fig.text(.04, .077, '‡ Emotional-valence classification, not species classification; retained pending eligibility review.', fontsize=9)
+    fig.text(.04, .054, '§ Review-calculated from published class results/matrices; macro unless accuracy. See metric notes.', fontsize=9)
+    fig.text(.04, .031, '¶ Daytime-recording F1; not an aggregate across day and night recordings.', fontsize=9)
     return fig, ax
 
 

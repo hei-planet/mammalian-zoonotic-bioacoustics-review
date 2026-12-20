@@ -27,6 +27,13 @@ The 82% accuracy in Bandara is retained as author-reported (matrix gives 31/38 =
 
 Jeantet, Salem, Dufourq (2022, two records), Dufourq (2021), Owens, Ravaglia, Ruan, Clink, Manriquez, Pann, Tzirakis, Avots, Batist and Jung retain their existing target-class metrics. Averaging the target with background would change the reporting convention; it is not applied selectively to these studies. Tzirakis already reports UAR. Manriquez's emotional-valence outcome remains separately flagged for eligibility review.
 
+## Selected evaluation decisions
+
+- **Ruan 2022:** retain the manually assisted post-processing 2 results from Table 3; mark them as such, rather than describing them as fully automated performance. Automated step 1 results are recorded separately in the metric context.
+- **Batist 2024:** retain the published accuracy of 90.0% and reported F1 of 70.0%. The validation confusion matrix (Table 3: TP 112, FP 89, FN 7, TN 27,237) implies 99.65% accuracy, inconsistent with the published value. Precision, recall and specificity are calculated from that matrix; the discrepancy is explicitly flagged, not silently resolved.
+- **Jeantet 2023:** retain reported F1 of 90% for the daytime-recording experiment (Section 4.2); this is not a combined day/night aggregate.
+- **Manriquez 2024:** retain the reported 89% accuracy and the study in the current review pending co-author discussion of eligibility. It predicts emotional valence, not species identity.
+
 ## Manuscript wording
 
 Methods (following the data extraction/performance metric description): Where published class-specific performance metrics or matching confusion matrices covered all classes, we calculated unweighted macro-averages as the arithmetic mean of class-level values. For multiclass confusion matrices, each class was evaluated against all other classes. We distinguished review-calculated from author-reported metrics and did not calculate aggregates from incomplete class information or mismatched evaluation datasets.
