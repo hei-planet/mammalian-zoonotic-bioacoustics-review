@@ -13,6 +13,13 @@ ORDERS = ['Primates', 'Chiroptera', 'Artiodactyls', 'Carnivora', 'Rodentia', 'Mu
 RUAN = '10.1016/j.apacoust.2022.108939'
 BATIST = '10.1002/ajp.23599'
 MANRIQUEZ = '10.1080/09524622.2024.2354468'
+# Cells containing metrics reconstructed from published class-level data.
+REVIEW_DERIVED = {
+    '9': {'Precision', 'Recall', 'F1 Score'},
+    '12': {'Accuracy', 'Precision', 'Recall', 'Specificity', 'F1 Score'},
+    '13': {'Precision', 'Recall'},
+    '17': {'Precision', 'Recall', 'Specificity', 'F1 Score'},
+}
 
 
 def load_rows(path=ROOT / 'data/processed/study_extraction.csv'):
@@ -76,7 +83,7 @@ def plot_heatmap(rows):
     cmap.set_bad('#f1f1f1')
     norm = Normalize(vmin=vmin, vmax=100)
     fig, ax = plt.subplots(figsize=(11, max(8, len(rows) * 0.39 + 1.6)))
-    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.14)
+    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.17)
     image = ax.imshow(values, cmap=cmap, norm=norm, aspect='auto')
     notes = {RUAN: '*', BATIST: '†', MANRIQUEZ: '‡'}
     labels = [r['label'] + notes.get(r['DOI/Link'].split('doi.org/')[-1].lower(), '') for r in rows]
@@ -95,6 +102,8 @@ def plot_heatmap(rows):
                 text = f'{value:.2f}'.rstrip('0')
                 if text.endswith('.'):
                     text += '0'
+                if METRICS[j] in REVIEW_DERIVED.get(rows[i]['id'], set()):
+                    text += '§'
                 rgb = cmap(norm(value))[:3]
                 color = 'white' if sum(a*b for a,b in zip(rgb, (.2126,.7152,.0722))) < .52 else '#151515'
             ax.text(j, i, text, ha='center', va='center', fontsize=9, color=color)
@@ -109,9 +118,10 @@ def plot_heatmap(rows):
     cbar = fig.colorbar(image, ax=ax, shrink=.60, pad=.025)
     cbar.set_label('Performance value (%)')
     cbar.outline.set_visible(False)
-    fig.text(.04, .075, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
-    fig.text(.04, .052, '† Recalculated validation confusion-matrix metrics; published accuracy conflicts with the matrix.', fontsize=9)
-    fig.text(.04, .029, '‡ Emotional-valence classification, not species classification; retained pending eligibility review.', fontsize=9)
+    fig.text(.04, .100, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
+    fig.text(.04, .077, '† Recalculated validation confusion-matrix metrics; published accuracy conflicts with the matrix.', fontsize=9)
+    fig.text(.04, .054, '‡ Emotional-valence classification, not species classification; retained pending eligibility review.', fontsize=9)
+    fig.text(.04, .031, '§ Review-calculated from published class results/matrices; macro unless accuracy. See metric notes.', fontsize=9)
     return fig, ax
 
 

@@ -135,3 +135,7 @@ Licenses selected by the authors: **MIT** for software and notebook code ([LICEN
 **Citation:** [CITATION.cff](CITATION.cff) contains the working author information; manuscript publication metadata will be updated after acceptance.
 
 **Security:** This public repository was created from a clean exported source snapshot with a **new Git history**, without inheriting the earlier private research commits or unpublished screening materials. Do not commit credentials or the local `.env` file.
+
+### Review-derived macro-averages
+
+The updated extraction and Supplementary G include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.

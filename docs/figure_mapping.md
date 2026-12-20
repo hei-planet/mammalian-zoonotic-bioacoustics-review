@@ -30,3 +30,5 @@ Allowed zoonotic relevance values: `Reservoir`, `Unclear/Unknown`. Allowed model
 ```
 
 For Supplementary H see README's optional IUCN steps; live status can differ from the original figure. No historic species-level IUCN status snapshot is committed. Never substitute unverified status counts.
+
+In Supplementary G, § marks reviewer-calculated cells from class-wise results or a matching confusion matrix. Other values retain their original definitions. See [macro-average audit](macro_average_audit.md) for the calculation and source for each cell.

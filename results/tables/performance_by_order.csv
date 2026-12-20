@@ -5,9 +5,15 @@ Artiodactyls,Recall,3,97.1033,1.4102,95.68,98.5
 Artiodactyls,Specificity,1,99.5,,99.5,99.5
 Artiodactyls,F1 Score,3,96.98,1.3418,95.96,98.5
 Carnivora,Accuracy,2,89.0,9.8995,82.0,96.0
-Carnivora,F1 Score,1,96.0,,96.0,96.0
-Chiroptera,Accuracy,3,95.2,4.5133,90.0,98.1
-Chiroptera,F1 Score,2,95.99,0.297,95.78,96.2
+Carnivora,Precision,1,81.29,,81.29,81.29
+Carnivora,Recall,1,80.9,,80.9,80.9
+Carnivora,Specificity,1,93.71,,93.71,93.71
+Carnivora,F1 Score,2,88.34,10.8329,80.68,96.0
+Chiroptera,Accuracy,4,96.2325,4.2242,90.0,99.33
+Chiroptera,Precision,3,86.26,9.2364,80.44,96.91
+Chiroptera,Recall,3,81.9633,14.8486,66.29,95.82
+Chiroptera,Specificity,1,95.81,,95.81,95.81
+Chiroptera,F1 Score,4,85.44,13.0654,69.11,96.2
 Primates,Accuracy,4,98.7525,1.8524,96.0,99.99
 Primates,Precision,6,84.3367,15.6574,55.72,100.0
 Primates,Recall,6,85.5483,13.4713,71.0,99.87
