@@ -22,7 +22,7 @@ def main():
     # A study may have multiple extraction rows. Do not imply these are independent studies.
     by_id=defaultdict(list)
     for row in extraction:by_id[row['id']].append(row)
-    for field,name in [('Taxa Order','taxa_by_study.csv'),('ML Algorithm Category','method_category_by_study.csv'),('Evaluation Method','evaluation_method_by_study.csv')]:
+    for field,name in [('Taxa Order','taxa_by_study.csv'),('ML Algorithm Category','method_category_by_study.csv'),('Evaluation Method','evaluation_method_by_study.csv'),('Classification Type','classification_type_by_study.csv')]:
         counts=Counter()
         for ident,rows in by_id.items():
             labels={val.strip() for row in rows for val in row.get(field,'').replace(',',';').split(';') if val.strip()}

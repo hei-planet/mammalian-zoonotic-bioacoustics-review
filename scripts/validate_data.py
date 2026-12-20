@@ -38,6 +38,12 @@ def validate():
     if set(studies_ids)!=set(q_ids):errors.append('Study IDs differ between extraction and quality assessment')
     if len(q_ids)!=len(set(q_ids)):errors.append('Quality assessment has duplicate IDs')
     repeats={k:v for k,v in Counter(idlist).items() if v>1}
+    if len(extracted)!=24:errors.append(f'Expected 24 extraction entries, found {len(extracted)}')
+    if repeats!={'4':2} or {r['Species'] for r in extracted if r['id']=='4'}!={'Varecia variegata','Nomascus hainanus'}:
+        errors.append('Expected exactly two separate Dufourq (2022) species entries')
+    for r in extracted:
+        if r['Classification Type'] not in {'Single-class','Multiclass'}:
+            errors.append(f"Study {r['id']}: invalid classification grouping {r['Classification Type']}")
     if repeats: warnings.append('Extraction has multiple rows per study: '+str(repeats)+'; preserve for experiment-level analyses')
     quality_scores={}
     for r in quality:
@@ -67,8 +73,7 @@ def validate():
     defined={r['Column'].strip() for r in variables if r.get('Column')}
     missing=[h for h in extracted[0] if h not in defined]
     if missing:errors.append('Missing columns from extraction codebook: '+', '.join(missing))
-    # PRISMA accounting is documented in the manuscript/protocol, not in this
-    # analysis package. We intentionally do not embed unverified draft counts.
+    # PRISMA counts are maintained separately from extracted study records.
     # No public database dumps, linked full texts or ASReview archives are distributed.
     return errors,warnings,{'included_studies':len(studies),'extraction_rows':len(extracted),'quality_rows':len(quality),'score_max':26}
 

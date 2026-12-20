@@ -1,0 +1,18 @@
+{
+  "identified": 2002,
+  "wos": 1979,
+  "pubmed": 23,
+  "duplicates": 13,
+  "non_english": 1,
+  "screened": 1988,
+  "title_abstract_excluded": 1841,
+  "sought": 147,
+  "not_retrieved": 8,
+  "assessed": 139,
+  "full_text_excluded": {
+    "Non-target taxa": 64,
+    "Non-species classification": 47,
+    "Irrelevant domain": 5
+  },
+  "included": 23
+}

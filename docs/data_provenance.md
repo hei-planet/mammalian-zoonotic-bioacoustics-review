@@ -22,3 +22,10 @@ The data here do not contain original audio, full-text PDFs, commercial database
 ## Performance revision
 
 The metric columns and new classification type, class distribution and metric averaging context fields were reconciled with the revised extraction workbook. The DOI and species pair identify each extraction row; no other extraction fields or quality assessments were changed in this revision. Missing aggregate values remain `N/A`; the notes identify source-reporting limitations and derived or manually assisted values. The checksums describe the current committed snapshots.
+
+
+## Classification and publication counts
+
+The review grouping is Single-class (one target category, excluding background) or Multiclass (multiple target categories, including independently detected species). The original binary metric averaging label is retained wherever reported, because it describes a metric rather than this review grouping. Sossover (2024) evaluates multiple target species independently; Multiclass does not imply mutually exclusive predictions. Manriquez (2024) concerns emotional valence rather than species classification and remains flagged for eligibility review; its Single-class grouping refers to the binary target task, not species identification. Dufourq (2022) retains two species-specific Single-class records, counted once in publication-level summaries.
+
+The revised PRISMA diagram in Supplementary D provides the separate screening-stage counts frozen in `data/processed/prisma_counts.json`. These counts are not inferred from the extraction rows; the flow reconciles to 23 included publications.

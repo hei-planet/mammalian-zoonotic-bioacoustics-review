@@ -20,7 +20,7 @@ From a checkout of this repository:
 bash run_analysis.sh
 ```
 
-This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates six descriptive CSV tables under `results/tables/`:
+This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates seven descriptive CSV tables under `results/tables/`:
 
 | Table | What it shows |
 | --- | --- |
@@ -28,10 +28,11 @@ This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It check
 | `taxa_by_study.csv` | Taxonomic orders represented, counted by unique study |
 | `method_category_by_study.csv` | Machine-learning categories counted by unique study |
 | `evaluation_method_by_study.csv` | Evaluation approaches reported by unique study |
+| `classification_type_by_study.csv` | Single-class versus multiclass, counted by unique publication |
 | `quality_domain_means.csv` | Mean normalized quality scores by domain and overall |
 | `performance_by_order.csv` | Dataset-level descriptive metric counts, means, sample SD and ranges (percent) |
 
-These outputs are derived directly from the frozen CSV inputs. **23 unique studies contribute 24 extraction rows** because one study has two species-specific entries; study-level counts use distinct IDs. The 13 methodological quality criteria have a maximum raw total of 26 points.
+These outputs are derived directly from the frozen CSV inputs. **23 unique studies contribute 24 extraction rows** because one study has two species-specific entries; study-level counts use distinct IDs. Classification Type uses only **Single-class** (one target category; presence/absence background is not a second target) and **Multiclass** (multiple target categories, including independently detected species). These are review-level groupings, not a claim that model outputs are mutually exclusive. Metric averaging conventions retain their original terminology. The current grouping is 14 Single-class and 9 Multiclass publications. Hold-out validation appears in 18 publications (17 hold-out only and one combined with cross-validation), equivalent to 19 extraction entries. The 13 methodological quality criteria have a maximum raw total of 26 points.
 
 ### 2. Reproduce the notebook plots
 
@@ -69,7 +70,17 @@ For a single notebook:
 
 The notebook exporter captures plots displayed by notebook cells. The number of files is **not** necessarily the number of final manuscript figures: exploratory and duplicate plots can be present, and some defined plots are not displayed. Use each notebook's `manifest.json` to locate the originating cells and compare the generated outputs to the manuscript.
 
-### Supplementary G: study-level performance heatmap
+### Named manuscript and supplementary figures
+
+After installing notebook dependencies, run:
+
+```bash
+.venv/bin/python scripts/paper_figures.py
+```
+
+This saves dated-input reproducible PNG/PDF figures to `results/figures/paper/`. The final notebook section also runs the same code. See [figure mapping and inputs](docs/figure_mapping.md) for all manuscript and supplementary figures, including the original Figure 2 coverage source needed for regeneration and the separate IUCN workflow for Supplementary H.
+
+### Supplementary G: study/dataset-level performance heatmap
 
 To regenerate just Supplementary G after installing notebook dependencies:
 
@@ -103,7 +114,7 @@ data/
   SHA256SUMS            # Checksums of frozen source CSVs and definitions
 notebooks/              # 3 reproducible analysis notebooks
 scripts/                # Validation, table generation, figure export and IUCN test
-results/tables/          # 6 committed reproducible descriptive tables
+results/tables/          # 7 committed reproducible descriptive tables
 docs/                   # Data provenance, extraction codebook and quality rubric
 ```
 
