@@ -43,12 +43,13 @@ def render(name: str, target: Path, with_iucn: bool = False) -> dict:
     with tempfile.TemporaryDirectory(prefix="review-figures-") as tmp:
         workspace = Path(tmp)
         (workspace / "data").symlink_to(ROOT / "data", target_is_directory=True)
+        (workspace / "scripts").symlink_to(ROOT / "scripts", target_is_directory=True)
         notebook = NotebookClient(
             notebook, timeout=180, kernel_name="python3", allow_errors=True,
             resources={"metadata": {"path": str(workspace)}},
         ).execute()
         for generated in workspace.iterdir():
-            if generated.is_file() and generated.suffix.lower() in (".png", ".svg", ".json"):
+            if generated.is_file() and generated.suffix.lower() in (".png", ".pdf", ".svg", ".json", ".csv"):
                 shutil.copy2(generated, target / generated.name)
 
     import plotly.io as pio

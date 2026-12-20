@@ -50,3 +50,6 @@ Has multiple experiments,categorical,"- 0
 Focus,text,,,Author source
 Significant Findings,text,,Key results and conclusions from the study,Author source
 Recommendations for Future Research,text,,Authors' suggestions for future work and improvements,Author source
+Classification Type,categorical,Binary; Multiclass; Multi-label; combinations,Type of classification task performed by the model.,Revised extraction workbook
+Class Distribution,text,Balanced; Imbalanced; Not reported; class counts as available,"Distribution of samples across classes, before and after balancing where reported.",Revised extraction workbook
+Metric Averaging Method,text,Binary; Macro; Micro; Weighted; Per-class; Not reported; Not applicable,"Metric-specific averaging convention, evaluation context and caveats where available.",Revised extraction workbook

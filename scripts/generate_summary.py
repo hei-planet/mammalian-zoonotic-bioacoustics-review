@@ -4,12 +4,13 @@ import csv
 from collections import Counter,defaultdict
 from pathlib import Path
 from statistics import mean
+from performance import load_rows, write_summary
 from validate_data import validate, read, score, SCORE_FIELDS, ROOT, DATA, DOMAINS
 
 def write_csv(name,header,rows):
     p=ROOT/'results'/'tables'/name;p.parent.mkdir(parents=True,exist_ok=True)
     with p.open('w',encoding='utf-8',newline='') as f:
-        w=csv.writer(f);w.writerow(header);w.writerows(rows)
+        w=csv.writer(f, lineterminator="\n");w.writerow(header);w.writerows(rows)
     print('Wrote',p.relative_to(ROOT))
 
 def main():
@@ -37,5 +38,6 @@ def main():
     domain_rows.append(['Overall',13,max_score,round(mean(s/max_score for s in q_totals),6)])
     write_csv('quality_domain_means.csv',['domain_code','n_criteria','max_raw_score','mean_normalized_score'],domain_rows)
     write_csv('dataset_counts.csv',['metric','count'],[['included_studies',len(included)],['extraction_rows',len(extraction)],['quality_assessments',len(quality)]])
+    write_summary(load_rows(), ROOT/'results'/'tables'/'performance_by_order.csv')
     print('Completed deterministic descriptive summaries. NOTE: these are not all figures in the original paper.')
 if __name__=='__main__':main()

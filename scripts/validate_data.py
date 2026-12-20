@@ -32,7 +32,7 @@ def validate():
     idlist=[r['id'].strip() for r in extracted]
     studies_ids=[r['id'].strip() for r in studies]
     q_ids=[r['id'].strip() for r in quality]
-    if len(studies)!=24:errors.append(f'Expected 24 unique studies, found {len(studies)}')
+    if len(studies)!=23:errors.append(f'Expected 23 unique studies, found {len(studies)}')
     if len(set(studies_ids))!=len(studies_ids):errors.append('Repeated IDs in unique-studies table')
     if set(studies_ids)!=set(idlist):errors.append('Study IDs differ between extraction and unique bibliography')
     if set(studies_ids)!=set(q_ids):errors.append('Study IDs differ between extraction and quality assessment')
@@ -54,7 +54,7 @@ def validate():
         except (ValueError, KeyError, TypeError) as exc:errors.append(f"Study {r['id']} scoring: {exc}")
     # Check the separate numeric-derived score export, not a new source of truth.
     derived=read(ROOT/'data'/'derived'/'papers_with_normalized_scores.csv')
-    if len(derived)!=24: warnings.append(f'Derived-score table has {len(derived)} rows instead of 24')
+    if len(derived)!=len(studies): warnings.append(f'Derived-score table has {len(derived)} rows instead of {len(studies)}')
     for row in derived:
         study_id=row.get('id','').strip()
         if study_id in quality_scores:

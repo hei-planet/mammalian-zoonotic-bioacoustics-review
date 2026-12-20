@@ -20,7 +20,7 @@ From a checkout of this repository:
 bash run_analysis.sh
 ```
 
-This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates five descriptive CSV tables under `results/tables/`:
+This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates six descriptive CSV tables under `results/tables/`:
 
 | Table | What it shows |
 | --- | --- |
@@ -29,8 +29,9 @@ This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It check
 | `method_category_by_study.csv` | Machine-learning categories counted by unique study |
 | `evaluation_method_by_study.csv` | Evaluation approaches reported by unique study |
 | `quality_domain_means.csv` | Mean normalized quality scores by domain and overall |
+| `performance_by_order.csv` | Dataset-level descriptive metric counts, means, sample SD and ranges (percent) |
 
-These outputs are derived directly from the frozen CSV inputs. **24 unique studies contribute 25 extraction rows** because one study has two species-specific entries; study-level counts use distinct IDs. The 13 methodological quality criteria have a maximum raw total of 26 points.
+These outputs are derived directly from the frozen CSV inputs. **23 unique studies contribute 24 extraction rows** because one study has two species-specific entries; study-level counts use distinct IDs. The 13 methodological quality criteria have a maximum raw total of 26 points.
 
 ### 2. Reproduce the notebook plots
 
@@ -68,6 +69,16 @@ For a single notebook:
 
 The notebook exporter captures plots displayed by notebook cells. The number of files is **not** necessarily the number of final manuscript figures: exploratory and duplicate plots can be present, and some defined plots are not displayed. Use each notebook's `manifest.json` to locate the originating cells and compare the generated outputs to the manuscript.
 
+### Supplementary G: study-level performance heatmap
+
+To regenerate just Supplementary G after installing notebook dependencies:
+
+```bash
+.venv/bin/python scripts/performance.py
+```
+
+Outputs: `results/figures/supplementary_g/supplementary_g_performance_heatmap.png`, `.pdf`, and `performance_by_order.csv`. The same figure is also produced at the end of `03_results_and_figures.ipynb`. Both Dufourq (2022) datasets are retained. The corrected metrics and metric-specific averaging/context notes are in `data/processed/study_extraction.csv`. Missing or non-comparable aggregates are not imputed; the plot marks Ruan (manual post-processing), Batist (recalculated validation metrics with conflicting reported accuracy), and Manriquez (emotional-valence classification, pending eligibility review). The descriptive summaries exclude the multiple-order entry and are not directly comparable between models.
+
 ### 3. Optional IUCN conservation-status plots
 
 The default exporter runs **offline** and intentionally skips 21 code cells in the results notebook: one Colab-specific package installation and 20 IUCN-dependent cells (API requests, processing and plots). These are **not 21 missing plots**. To run the IUCN section, you need your own valid IUCN Red List API **v4** token:
@@ -87,12 +98,12 @@ Get a token from https://api.iucnredlist.org/. **Never commit `.env` or a creden
 
 ```text
 data/
-  processed/            # Study extraction, 24-study lookup, QA and reference data
+  processed/            # Study extraction, 23-study lookup, QA and reference data
   derived/              # Numeric quality-score export
   SHA256SUMS            # Checksums of frozen source CSVs and definitions
 notebooks/              # 3 reproducible analysis notebooks
 scripts/                # Validation, table generation, figure export and IUCN test
-results/tables/          # 5 committed reproducible descriptive tables
+results/tables/          # 6 committed reproducible descriptive tables
 docs/                   # Data provenance, extraction codebook and quality rubric
 ```
 

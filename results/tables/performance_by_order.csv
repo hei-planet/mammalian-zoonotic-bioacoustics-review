@@ -1,0 +1,17 @@
+order,metric,n_extraction_entries,mean_percent,sample_sd_percent,min_percent,max_percent
+Artiodactyls,Accuracy,3,97.11,1.8526,95.67,99.2
+Artiodactyls,Precision,3,96.8633,1.4321,95.84,98.5
+Artiodactyls,Recall,3,97.1033,1.4102,95.68,98.5
+Artiodactyls,Specificity,1,99.5,,99.5,99.5
+Artiodactyls,F1 Score,3,96.98,1.3418,95.96,98.5
+Carnivora,Accuracy,2,89.0,9.8995,82.0,96.0
+Carnivora,F1 Score,1,96.0,,96.0,96.0
+Chiroptera,Accuracy,3,95.2,4.5133,90.0,98.1
+Chiroptera,F1 Score,2,95.99,0.297,95.78,96.2
+Primates,Accuracy,4,98.7525,1.8524,96.0,99.99
+Primates,Precision,6,84.3367,15.6574,55.72,100.0
+Primates,Recall,6,85.5483,13.4713,71.0,99.87
+Primates,Specificity,3,99.6967,0.2909,99.42,100.0
+Primates,F1 Score,9,87.1933,10.4191,70.0,99.93
+Primates,UAR,3,91.7,2.1166,89.3,93.3
+Rodentia,Accuracy,1,96.43,,96.43,96.43
