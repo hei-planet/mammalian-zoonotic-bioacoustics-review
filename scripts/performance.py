@@ -84,9 +84,9 @@ def plot_heatmap(rows):
     cmap.set_bad('#f1f1f1')
     norm = Normalize(vmin=vmin, vmax=100)
     fig, ax = plt.subplots(figsize=(11, max(8, len(rows) * 0.39 + 1.6)))
-    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.20)
+    fig.subplots_adjust(left=.35, right=.90, top=.94, bottom=.12)
     image = ax.imshow(values, cmap=cmap, norm=norm, aspect='auto')
-    notes = {JEANTET: '¶', RUAN: '*', BATIST: '†', MANRIQUEZ: '‡'}
+    notes = {RUAN: '*'}
     labels = [r['label'] + notes.get(r['DOI/Link'].split('doi.org/')[-1].lower(), '') for r in rows]
     ax.set_xticks(range(len(METRICS)), METRICS)
     ax.set_yticks(range(len(rows)), labels)
@@ -114,16 +114,15 @@ def plot_heatmap(rows):
             ax.text(-.43, (start+end-1)/2, rows[start]['group'], transform=ax.get_yaxis_transform(),
                     ha='center', va='center', fontweight='bold', fontsize=10, clip_on=False)
             if end < len(rows):
-                ax.axhline(end-.5, color='#222222', linewidth=1.1)
+                ax.plot([-.63, 1], [end-.5, end-.5], transform=ax.get_yaxis_transform(),
+                        color='#222222', linewidth=2.0, solid_capstyle='butt',
+                        clip_on=False, zorder=5)
             start = end
     cbar = fig.colorbar(image, ax=ax, shrink=.60, pad=.025)
     cbar.set_label('Performance value (%)')
     cbar.outline.set_visible(False)
-    fig.text(.04, .123, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
-    fig.text(.04, .100, '† Published accuracy (90%); Table 3 implies 99.65%. Precision, recall and specificity recalculated.', fontsize=9)
-    fig.text(.04, .077, '‡ Emotional-valence classification, not species classification; retained pending eligibility review.', fontsize=9)
-    fig.text(.04, .054, '§ Review-calculated from published class results/matrices; macro unless accuracy. See metric notes.', fontsize=9)
-    fig.text(.04, .031, '¶ Daytime-recording F1; not an aggregate across day and night recordings.', fontsize=9)
+    fig.text(.04, .072, '– Not reported or no comparable aggregate available.  * Manually assisted post-processing.', fontsize=9)
+    fig.text(.04, .044, '§ Review-calculated from published class results/matrices; macro unless accuracy. See metric notes.', fontsize=9)
     return fig, ax
 
 
