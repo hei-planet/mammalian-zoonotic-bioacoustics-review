@@ -131,7 +131,7 @@ def save_heatmap(rows, output):
     output.mkdir(parents=True, exist_ok=True)
     fig, ax = plot_heatmap(rows)
     for ext in ('png', 'pdf'):
-        fig.savefig(output / f'supplementary_g_performance_heatmap.{ext}', dpi=400, bbox_inches='tight')
+        fig.savefig(output / f'supplementary_g_performance_heatmap.{ext}', dpi=600, bbox_inches='tight')
     return fig, ax
 
 
