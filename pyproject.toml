@@ -1,0 +1,37 @@
+[project]
+name = "mammalian-zoonotic-bioacoustics-review"
+version = "0.1.0"
+description = "Study data, quality assessments, notebooks and analysis scripts for a systematic review of machine-learning approaches to terrestrial mammal bioacoustics."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "geopandas==0.14.4",
+    "ipykernel>=6.29,<7",
+    "kaleido==0.2.1",
+    "matplotlib>=3.8,<4",
+    "nbclient>=0.10,<1",
+    "nbformat>=5.10,<6",
+    "notebook>=7,<8",
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "plotly==5.24.1",
+    "python-dotenv>=1.0,<2",
+    "requests>=2.31,<3",
+    "scipy>=1.12,<2",
+    "seaborn>=0.13,<1",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+# E4, E7, E9, F: ruff's defaults (syntax errors, undefined names, unused imports)
+# I: import order
+# B: common bugs, such as mutable default arguments
+# UP: modern Python syntax for the project's Python version
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
