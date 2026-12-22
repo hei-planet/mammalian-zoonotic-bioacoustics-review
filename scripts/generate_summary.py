@@ -5,7 +5,6 @@ import csv
 from collections import Counter, defaultdict
 from statistics import mean
 
-from performance import load_rows, write_summary
 from validate_data import DATA, DOMAINS, ROOT, SCORE_FIELDS, read, score, validate
 
 
@@ -77,7 +76,6 @@ def main():
             ["quality_assessments", len(quality)],
         ],
     )
-    write_summary(load_rows(), ROOT / "results" / "tables" / "performance_by_order.csv")
     print(
         "Completed deterministic descriptive summaries. NOTE: these are not all figures in the original paper."
     )
