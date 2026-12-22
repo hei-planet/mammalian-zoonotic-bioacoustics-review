@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Test one authenticated IUCN Red List API v4 request without exposing the key."""
+
 import os
 import sys
 from pathlib import Path
@@ -41,5 +42,7 @@ try:
         f"Received {len(result['assessments'])} Panthera leo assessment(s)."
     )
 except (requests.RequestException, ValueError, TypeError) as exc:
-    sys.exit(f"IUCN connection/test failed: {type(exc).__name__}. "
-             "Verify network access, token validity, and the API service.")
+    sys.exit(
+        f"IUCN connection/test failed: {type(exc).__name__}. "
+        "Verify network access, token validity, and the API service."
+    )

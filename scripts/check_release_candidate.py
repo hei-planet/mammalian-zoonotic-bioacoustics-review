@@ -1,20 +1,30 @@
 #!/usr/bin/env python3
 """Check release-candidate file selection without changing source data."""
+
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
-    "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA.md", "VERSION",
-    "data/processed/study_extraction.csv", "data/processed/quality_assessment.csv",
+    "README.md",
+    "CITATION.cff",
+    "LICENSE",
+    "LICENSE-DATA.md",
+    "VERSION",
+    "data/processed/study_extraction.csv",
+    "data/processed/quality_assessment.csv",
     "notebooks/01_data_exploration.ipynb",
     "notebooks/02_quality_assessment.ipynb",
     "notebooks/03_results_and_figures.ipynb",
     "scripts/export_notebook_figures.py",
-    "docs/extraction_codebook_complete.csv", "data/SHA256SUMS",
+    "docs/extraction_codebook_complete.csv",
+    "data/SHA256SUMS",
 ]
 FORBIDDEN = [
-    "audit", "protocol", ".env", "LICENSE_AND_CITATION_PENDING.md",
+    "audit",
+    "protocol",
+    ".env",
+    "LICENSE_AND_CITATION_PENDING.md",
     "notebooks/04_screening_agreement_ARCHIVAL.ipynb",
     "notebooks/05_screening_metadata_ARCHIVAL.ipynb",
 ]
@@ -33,8 +43,10 @@ for notebook in (ROOT / "notebooks").glob("*.ipynb"):
     for n, cell in enumerate(obj.get("cells", [])):
         source = cell.get("source", "")
         source = "".join(source) if isinstance(source, list) else source
-        if "BEARER_TOKEN = " in source and 'os.environ.get' not in source:
-            problems.append(f"Potential literal credential in {notebook.name}, cell {n}")
+        if "BEARER_TOKEN = " in source and "os.environ.get" not in source:
+            problems.append(
+                f"Potential literal credential in {notebook.name}, cell {n}"
+            )
 print("Clean candidate selection: " + ("PASS" if not problems else "FAIL"))
 for issue in problems:
     print("ERROR:", issue)
