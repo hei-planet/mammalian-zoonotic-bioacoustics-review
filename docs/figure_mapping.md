@@ -1,34 +1,29 @@
 # Regenerating the paper figures
 
-The named publication-figure generator (`scripts/paper_figures.py`, also called in the final section of notebook 03) uses the current extraction and quality tables. Outputs are local PNG and PDF files. The layout is a reproducible redesign, not the exact original graphic.
+`notebooks/03_results_and_figures.ipynb` draws the manuscript and supplementary figures from the extraction, quality and reference tables in `data/`. Each figure is saved to `figures/`, named after the figure it belongs to; the file format and resolution are set once in the notebook's export settings cell (`FIGURE_FORMAT`, `FIGURE_DPI`). The layouts are reproducible redesigns, not the exact original graphics.
 
-| Manuscript / supplement | Source and regeneration |
-| --- | --- |
-| Manuscript Figure 1: conceptual workflow | Original illustration, not a data plot; retain original artwork. |
-| Manuscript Figure 2: order → zoonotic relevance → model evidence | New plotting function `coverage_figure`. Requires the original full species-coverage list, including species without published models, not present in the repository. See below. |
-| Supplementary D: PRISMA | `supplementary_D_prisma.png/.pdf`; revised PRISMA counts (2,002 identified, 139 assessed, 116 excluded, 23 included). |
-| Supplementary E1: ML approaches | `supplementary_E1_methods.png/.pdf`; existing notebook section “Machine learning approaches” also has interactive versions. |
-| Supplementary E2: acoustic features | `supplementary_E2_features.png/.pdf`; existing notebook section “Acoustic feature representations” also has an interactive version. |
-| Supplementary F: quality scores | `supplementary_F_quality.png/.pdf`; derived from the 23 study-level quality assessments, normalized by each domain maximum. The Python boxplot uses standard 1.5-IQR whiskers; individual outliers are shown. |
-| Supplementary G: performance | `supplementary_g_performance_heatmap.png/.pdf`; 24 extraction entries in 23 publications, distinct Dufourq datasets preserved. |
-| Supplementary H: conservation status | Notebook 03, “Conservation status plots,” function `create_stacked_histogram_by_order_wo_elephants`; exports `supplementary_H_conservation_status.png/.pdf` when run with live IUCN credentials. |
+| Manuscript / supplement | Notebook section | Output |
+| --- | --- | --- |
+| Figure 3: ML approaches and model architectures by taxonomic order | Figure 3 | `figures/Fig3_ml_approaches_sankey` |
+| Figure 4: geographic coverage of the included studies | Figure 4 | `figures/Fig4_geographic_coverage` (combined), `Fig4a_study_map`, `Fig4b_regional_coverage` (panels) |
+| Supplementary E2: bioacoustic analysis pipeline | E2 | `figures/SuppE2_analysis_pipeline_sankey` |
+| Supplementary F: methodological quality scores | F | `figures/SuppF_quality_scores` |
+| Supplementary G1: study-level reported performance | G1 | `figures/SuppG1_study_performance` |
+| Supplementary H: IUCN conservation status of the species studied | H | `figures/SuppH_iucn_status` |
+| Supplementary I: geographic coverage by continent | I | `results/tables/SuppI_geographic_coverage_by_continent.csv` |
 
-E1 and E2 count unique publication-level method/feature combinations rather than treating repeated species datasets as separate publications. A publication can contribute multiple combinations, so flow totals are not the total number of studies. The associations are based on co-reporting within each extraction entry, not proof that each method/feature combination was independently tested. Review the revised flow widths and update captions accordingly.
+Plots under the notebook's *Others* heading (`figures/Other_*`) are not part of the manuscript.
 
-## Figure 2 original input required
+**Not generated in this repository:** Figure 1 (conceptual workflow) is an original illustration, not a data plot; keep the original artwork. Figure 2 (order → zoonotic relevance → model evidence), the Supplementary D PRISMA diagram and the earlier Supplementary E1 figure were drawn by `scripts/paper_figures.py`, which has been removed. Figure 2 also needs a complete species-coverage list (including species without published models) that is not in the repository.
 
-The repository's zoonotic-reservoir table describes species in the review and cannot establish the complete universe of species without published models. To avoid fabricating coverage counts, the Figure 2 function will only plot a supplied comprehensive source file, with one row per species and these exact columns:
+## Notes on individual figures
 
-```csv
-species,order,zoonotic_relevance,model_evidence
-```
+**Figure 3 and Supplementary E2** count unique publication-level method/feature combinations rather than treating repeated species datasets as separate publications. A publication can contribute several combinations, so flow totals are not the number of studies. The associations reflect co-reporting within each extraction entry, not proof that each combination was tested independently.
 
-Allowed zoonotic relevance values: `Reservoir`, `Unclear/Unknown`. Allowed model evidence values: `Model published`, `No model published`. Use the original reference species list and its reviewed evidence classifications, not assumptions from missing literature. Then run:
+**Supplementary F** uses one row per study from the quality assessment, normalized by each domain's maximum score, and excludes id 21 (Leonid & Jayaparvathy 2022, discarded from the review). The boxplot uses standard 1.5-IQR whiskers, and every study is shown as a point.
 
-```bash
-.venv/bin/python scripts/paper_figures.py --coverage-csv /path/to/original_species_coverage.csv
-```
+**Supplementary G1** has 24 extraction entries from 23 publications; the two Dufourq (2022) datasets are kept separate. § marks values the review calculated from class-wise results or a matching confusion matrix; other values keep their original definitions. See the [macro-average audit](macro_average_audit.md) for the calculation and source of each marked value.
 
-For Supplementary H see README's optional IUCN steps; live status can differ from the original figure. No historic species-level IUCN status snapshot is committed. Never substitute unverified status counts.
+**Supplementary H** uses the IUCN Red List statuses saved in `data/derived/species_list_with_iucn_status.csv` (one row per species), retrieved from the IUCN Red List API v4. The live Red List changes over time, so current statuses can differ from this snapshot. Never substitute unverified status counts.
 
-In Supplementary G, § marks reviewer-calculated cells from class-wise results or a matching confusion matrix. Other values retain their original definitions. See [macro-average audit](macro_average_audit.md) for the calculation and source for each cell.
+**Supplementary I** lists, per continent, the studies, recording datasets and species covered, next to the number of extant wild terrestrial mammal species from the Mammal Diversity Database v2.5 (`data/processed/mdd_species_by_region.csv`).

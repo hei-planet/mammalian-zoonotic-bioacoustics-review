@@ -20,7 +20,7 @@ From a checkout of this repository:
 bash run_analysis.sh
 ```
 
-This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates seven descriptive CSV tables under `results/tables/`:
+This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It checks the extracted-study and quality-score tables, then regenerates six descriptive CSV tables under `results/tables/`:
 
 | Table | What it shows |
 | --- | --- |
@@ -30,7 +30,6 @@ This runs `scripts/validate_data.py` and `scripts/generate_summary.py`. It check
 | `evaluation_method_by_study.csv` | Evaluation approaches reported by unique study |
 | `classification_type_by_study.csv` | Single-class versus multiclass, counted by unique publication |
 | `quality_domain_means.csv` | Mean normalized quality scores by domain and overall |
-| `performance_by_order.csv` | Dataset-level descriptive metric counts, means, sample SD and ranges (percent) |
 
 These outputs are derived directly from the frozen CSV inputs. **23 unique studies contribute 24 extraction rows** because one study has two species-specific entries; study-level counts use distinct IDs. Classification Type uses only **Single-class** (one target category; presence/absence background is not a second target) and **Multiclass** (multiple target categories, including independently detected species). These are review-level groupings, not a claim that model outputs are mutually exclusive. Metric averaging conventions retain their original terminology. The current grouping is 14 Single-class and 9 Multiclass publications. Hold-out validation appears in 18 publications (17 hold-out only and one combined with cross-validation), equivalent to 19 extraction entries. The 13 methodological quality criteria have a maximum raw total of 26 points.
 
@@ -72,49 +71,25 @@ The notebook exporter captures plots displayed by notebook cells. The number of 
 
 ### Named manuscript and supplementary figures
 
-After installing notebook dependencies, run:
+`notebooks/03_results_and_figures.ipynb` saves each figure to `figures/`, named after the figure it belongs to: `Fig<number>` for main-text figures (with a panel letter, such as `Fig4a`, where needed), `Supp<label>` for supplementary material and `Other` for plots that are not in the manuscript, followed by a short description (for example `Fig3_ml_approaches_sankey.png` or `SuppH_iucn_status.png`). File format and resolution are set once, in the notebook's export settings cell (`FIGURE_FORMAT`, `FIGURE_DPI`). The Supplementary I table is saved to `results/tables/SuppI_geographic_coverage_by_continent.csv`. See [figure mapping and inputs](docs/figure_mapping.md) for the full list.
 
-```bash
-.venv/bin/python scripts/paper_figures.py
-```
+Supplementary G1 (study-level reported performance) keeps both Dufourq (2022) datasets. The corrected metrics and metric-specific averaging/context notes are in `data/processed/study_extraction.csv`. Missing or non-comparable aggregates are not imputed, and values the review calculated from published class-level results are marked §. Batist's author-reported 90% accuracy is retained even though the validation matrix implies 99.65% (precision, recall and specificity were recalculated). Values are not directly comparable between models.
 
-This saves dated-input reproducible PNG/PDF figures to `results/figures/paper/`. The final notebook section also runs the same code. See [figure mapping and inputs](docs/figure_mapping.md) for all manuscript and supplementary figures, including the original Figure 2 coverage source needed for regeneration and the separate IUCN workflow for Supplementary H.
+### 3. IUCN conservation-status plot (Supplementary H)
 
-### Supplementary G: study/dataset-level performance heatmap
-
-To regenerate just Supplementary G after installing notebook dependencies:
-
-```bash
-.venv/bin/python scripts/performance.py
-```
-
-Outputs: `results/figures/supplementary_g/supplementary_g_performance_heatmap.png`, `.pdf`, and `performance_by_order.csv`. The same figure is also produced at the end of `03_results_and_figures.ipynb`. Both Dufourq (2022) datasets are retained. The corrected metrics and metric-specific averaging/context notes are in `data/processed/study_extraction.csv`. Missing or non-comparable aggregates are not imputed; the plot marks Ruan (manual post-processing), Batist (author-reported 90% accuracy retained despite the validation matrix implying 99.65%; precision, recall and specificity recalculated), Jeantet (daytime-recording F1), and Manriquez (emotional-valence classification, pending eligibility review). The descriptive summaries exclude the multiple-order entry and are not directly comparable between models.
-
-### 3. Optional IUCN conservation-status plots
-
-The default exporter runs **offline** and intentionally skips 21 code cells in the results notebook: one Colab-specific package installation and 20 IUCN-dependent cells (API requests, processing and plots). These are **not 21 missing plots**. To run the IUCN section, you need your own valid IUCN Red List API **v4** token:
-
-```bash
-cp .env.example .env
-# Edit .env to set IUCN_REDLIST_API_TOKEN=YOUR_FRESH_TOKEN
-
-.venv/bin/python scripts/check_iucn_connection.py
-.venv/bin/python scripts/export_notebook_figures.py \
-  --notebook 03_results_and_figures.ipynb --with-iucn
-```
-
-Get a token from https://api.iucnredlist.org/. **Never commit `.env` or a credential**. The live API may change over time, so IUCN-generated conservation plots are not frozen, time-independent outputs. The previously embedded notebook token must be revoked/rotated if still active.
+The results notebook draws Supplementary H from the saved IUCN Red List statuses in `data/derived/species_list_with_iucn_status.csv` (one row per species), so the exporter produces it offline like the other figures and no API token is needed. These statuses were retrieved from the live IUCN Red List API v4, which changes over time; the code in this repository does not refresh them. **Never commit `.env` or a credential**. The previously embedded notebook token must be revoked/rotated if still active.
 
 ## Repository structure
 
 ```text
 data/
-  processed/            # Study extraction, 23-study lookup, QA and reference data
-  derived/              # Numeric quality-score export
+  processed/            # Study extraction, 23-study lookup, QA, reference data and plot lookup tables
+  derived/              # Numeric quality-score export and saved IUCN Red List statuses
   SHA256SUMS            # Checksums of frozen source CSVs and definitions
 notebooks/              # 3 reproducible analysis notebooks
-scripts/                # Validation, table generation, figure export and IUCN test
-results/tables/          # 7 committed reproducible descriptive tables
+figures/                # Figures saved by notebook 03 (Fig…, Supp…, Other…)
+scripts/                # Validation, table generation, figure export, plot helpers and IUCN test
+results/tables/         # 6 reproducible descriptive tables, plus the Supplementary I table from notebook 03
 docs/                   # Data provenance, extraction codebook and quality rubric
 ```
 
@@ -138,4 +113,4 @@ Licenses selected by the authors: **MIT** for software and notebook code ([LICEN
 
 ### Review-derived macro-averages
 
-The updated extraction and Supplementary G include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.
+The updated extraction and Supplementary G1 include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.
