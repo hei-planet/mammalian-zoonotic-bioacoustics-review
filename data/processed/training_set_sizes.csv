@@ -1,0 +1,25 @@
+study,order,train,validation,test,unit,unit_type,classes,augmented,derived,shared,note
+Jeantet 2023,Primates,16414,"6,905 windows",35 audio files (~57 h),4-s spectrogram windows,window,2,False,False,a,Subset of the Dufourq et al. (2021) gibbon recordings
+Salem 2024,Artiodactyla,2305,768 clips,768 clips,Sound clips from anomaly-based segmentation,event,2,False,False,,
+MacIsaac 2024,Rodentia,19200,"2,400 samples","2,400 samples",1-s samples,window,12,False,False,,"12-class experiment (1,600 per class); final model has 20 classes (18 species + 2 non-target)"
+Dufourq 2022 (lemurs),Primates,5000,Not reported,Annotated test files,Spectrogram segments,window,2,True,False,,"Built from 25 to 200 presence examples, augmented to balance 2,500 absence segments"
+Dufourq 2022 (gibbons),Primates,6000,Not reported,Annotated test files,Spectrogram segments,window,2,True,False,a,"Built from 25 to 200 presence examples, augmented to balance 3,000 absence segments"
+Dufourq 2021,Primates,11394,"7,598 windows","25,920 windows (9 recordings)",10-s windows,window,2,True,False,a,Augmented presence and absence segments; test windows not augmented
+Owens 2024,Primates,14464,"2,552 spectrograms",522 calls (90 h),Spectrograms of call segments,window,2,False,True,,"17,016 training inputs, 15% held out for validation"
+Ravaglia 2023,Primates,19820,"5,663 recordings","2,831 recordings",600-s recordings,recording,2,False,False,,Augmentation added to training after the split; two further external test sets
+Ruan 2022,Primates,139388,"59,740 windows","25,920 windows (9 recordings)",10-s windows,window,2,True,False,a,Same recordings and test set as Dufourq et al. (2021)
+Tabak 2022,Chiroptera,12169,"5,215 call files",Withheld datasets,Bat call files (pulse plots),event,12,False,False,,"10 species + unknown bat + noise; 70/30 split of 17,384 files"
+Clink 2023,Primates,1439,24 h,24 h,Detected sound events,event,2,False,False,,
+Mahbub 2024,Chiroptera,2173,544 segments,302 segments,3-s segments,window,8,False,False,,SMOTE applied after the split
+Alipek 2023,Chiroptera,,Same collection as training,Another collection,1-s segments,window,10,False,False,,Training size not reported per split
+Manriquez 2024,Several orders,144,Not used,48 vocalisations (left-out species),Vocalisations,event,2,False,True,,Affective classes; leave-one-species-out (3 of 4 species x 48)
+Pellegrini 2021,Primates,6915,"6,918 files","6,923 files",Audio files (up to 3 s),event,5,False,False,b,
+Müller 2021,Primates,6915,"6,918 files","6,923 files",Audio files (up to 3 s),event,5,False,False,b,Sizes not stated in the paper; taken from the shared dataset
+Bandara 2023,Carnivora,79,9 clips,38 clips,Call clips,event,4,False,False,,"K-fold cross-validation on 70%, 30% held out"
+Pann 2024,Artiodactyla,8000,5-fold CV,"4,000 files (unseen farm)",3-s audio files,window,2,False,False,,"Robustness experiment: two farms for training, third farm for testing"
+Tzirakis 2020,Primates,19370,848 clips,"1,680 clips",Fixed-length clips,window,2,False,False,,
+Avots 2022,Artiodactyla,1600,Not reported,Not reported,2-s clips,window,2,False,total,,Total labelled set (800 per class); split not reported
+Batist 2024,Primates,11835,56 files (119 calls),None separate,4-s windows,window,2,False,False,,
+Jung 2023,Carnivora,2297,766 files,766 files,3-s audio files,window,2,False,False,,
+Sossover 2024,Carnivora,,None,"10 h + 10,511 h",3-s BirdNET chunks,window,,False,False,,"Pre-trained BirdNET, no training"
+Kobayashi 2021,Chiroptera,49073,Nested CV,Nested CV,Spectrograms of single echolocation calls,event,31,False,True,,"90% of 54,525 spectrograms per outer fold (10-fold nested CV); 30 taxa + noise"

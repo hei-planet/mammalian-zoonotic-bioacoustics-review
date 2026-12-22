@@ -1,0 +1,36 @@
+algorithm,approach,family
+CNN,Deep Learning,Basic CNN
+DCNN,Deep Learning,Basic CNN
+ResNet,Deep Learning,ResNet
+ResNet18,Deep Learning,ResNet
+ResNet50,Deep Learning,ResNet
+ResNet101,Deep Learning,ResNet
+ResNet152V2,Deep Learning,ResNet
+ResNet101V2,Deep Learning,ResNet
+ResNet50V2,Deep Learning,ResNet
+ResNet22,Deep Learning,ResNet
+WideResNet28-2,Deep Learning,ResNet
+DenseNet121,Deep Learning,DenseNet
+DenseNet169,Deep Learning,DenseNet
+DenseNet201,Deep Learning,DenseNet
+VGG16,Deep Learning,VGG
+VGGish,Deep Learning,VGG
+MobileNetV1,Deep Learning,MobileNet
+MobileNetV2,Deep Learning,MobileNet
+InceptionV3,Deep Learning,Inception
+InceptionResNetV2,Deep Learning,Inception
+EfficientNet-B2,Deep Learning,Other DL
+Xception,Deep Learning,Other DL
+RNN,Deep Learning,Basic RNN
+LSTM,Deep Learning,LSTM
+BiLSTM,Deep Learning,LSTM
+BirdNET,Deep Learning,BirdNET
+SVM,Traditional ML,Other traditional ML
+RF,Traditional ML,Tree-based
+KNN,Traditional ML,Other traditional ML
+LR,Traditional ML,Linear
+XGB,Traditional ML,Tree-based
+LDA,Traditional ML,Linear
+DT,Traditional ML,Tree-based
+GNB,Traditional ML,Other traditional ML
+MLP,Traditional ML,MLP

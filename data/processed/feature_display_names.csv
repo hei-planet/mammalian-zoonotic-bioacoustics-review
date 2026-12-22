@@ -1,0 +1,14 @@
+step,name,display_name
+preprocessing,Augmentation,Data augmentation
+preprocessing,Segmentation,Segmentation
+preprocessing,Normalization,Normalisation
+preprocessing,Noise Reduction,Noise reduction
+preprocessing,Feature Extraction,Feature extraction
+preprocessing,Band-pass Filtering,Band-pass filtering
+preprocessing,Low-Pass Filter,Low-pass filtering
+preprocessing,Other PM,Other preprocessing
+representation,Spectrogram,Spectrogram
+representation,Mel-spectrogram,Mel spectrogram
+representation,MFCC,MFCC
+representation,Custom Features,Custom features
+representation,Other DR,Other representation
