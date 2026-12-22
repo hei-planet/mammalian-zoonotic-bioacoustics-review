@@ -2,7 +2,7 @@
 """Execute plotting notebooks and export Matplotlib and Plotly outputs offline.
 
 This is a reproducibility aid, not a guarantee that the figures match
-the accepted manuscript. Live IUCN-dependent cells are skipped.
+the accepted manuscript. The Colab package-installation cell is skipped.
 """
 
 import argparse
@@ -15,7 +15,6 @@ import tempfile
 from pathlib import Path
 
 import nbformat
-from dotenv import load_dotenv
 from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,15 +25,15 @@ NAMES = (
 )
 
 
-def render(name: str, target: Path, with_iucn: bool = False) -> dict:
+def render(name: str, target: Path) -> dict:
     notebook = nbformat.read(ROOT / "notebooks" / name, as_version=4)
     skipped = []
     if name.startswith("03_"):
         for index, cell in enumerate(notebook.cells):
             if cell.cell_type != "code":
                 continue
-            if "!pip install" in cell.source or (not with_iucn and 121 <= index <= 140):
-                # Skip Colab pip installation; skip IUCN calls unless opted in.
+            if "!pip install" in cell.source:
+                # Skip Colab pip installation.
                 cell.source = "# Skipped during offline reproduction."
                 skipped.append(index)
             else:
@@ -74,7 +73,7 @@ def render(name: str, target: Path, with_iucn: bool = False) -> dict:
         if cell.cell_type == "markdown":
             matches = re.findall(r"^#{1,4}\s+(.+)$", cell.source, flags=re.MULTILINE)
             if matches:
-                heading = matches[-1].strip()
+                heading = matches[-1].strip().strip("*").strip()
         for j, output in enumerate(cell.get("outputs", [])):
             if output.output_type == "error":
                 errors.append(
@@ -127,11 +126,7 @@ def render(name: str, target: Path, with_iucn: bool = False) -> dict:
         "errors": errors,
         "skipped_code_cells": skipped,
         "status": "PASS" if not errors else "FAIL",
-        "notes": (
-            "Unreviewed exports. Live IUCN data enabled; validate these outputs."
-            if with_iucn and name.startswith("03_")
-            else "Unreviewed exports. IUCN-dependent figures omitted in offline mode."
-        ),
+        "notes": "Unreviewed exports.",
     }
     (target / "manifest.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
@@ -156,24 +151,12 @@ def main() -> int:
         help="Choose one notebook; default runs all plotting notebooks.",
     )
     parser.add_argument("--output", type=Path, default=ROOT / "results" / "figures")
-    parser.add_argument(
-        "--with-iucn",
-        action="store_true",
-        help="Opt in to live IUCN Red List API requests and conservation-status plots.",
-    )
     args = parser.parse_args()
-    # Read optional local, gitignored credentials without overriding shell variables.
-    load_dotenv(ROOT / ".env", override=False)
-    if args.with_iucn and not os.environ.get("IUCN_REDLIST_API_TOKEN", "").strip():
-        parser.error(
-            "Missing IUCN_REDLIST_API_TOKEN. Copy .env.example to .env "
-            "and insert a fresh IUCN v4 API token (do not commit it)."
-        )
+    # Run notebooks with this environment's kernel, not a user-wide "python3" kernel.
+    os.environ.setdefault("JUPYTER_PREFER_ENV_PATH", "1")
     summary = []
     for name in args.notebook or NAMES:
-        summary.append(
-            render(name, args.output / Path(name).stem, with_iucn=args.with_iucn)
-        )
+        summary.append(render(name, args.output / Path(name).stem))
     (args.output / "execution_summary.json").write_text(
         json.dumps(summary, indent=2), encoding="utf-8"
     )
