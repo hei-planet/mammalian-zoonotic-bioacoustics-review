@@ -118,9 +118,3 @@ This public repository provides the versioned **v1.0.0** source snapshot of cura
 Licenses selected by the authors: **MIT** for software and notebook code ([LICENSE](LICENSE)); **CC BY 4.0** for the authors' original curated review data and documentation ([LICENSE-DATA.md](LICENSE-DATA.md)), subject to the third-party rights exceptions in the license notice.
 
 **Citation:** [CITATION.cff](CITATION.cff) contains the working author information; manuscript publication metadata will be updated after acceptance.
-
-**Security:** This public repository was created from a clean exported source snapshot with a **new Git history**, without inheriting the earlier private research commits or unpublished screening materials. Do not commit credentials or the local `.env` file.
-
-### Review-derived macro-averages
-
-The updated extraction and Supplementary G1 include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `uv run --locked python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.
