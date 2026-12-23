@@ -82,7 +82,7 @@ Carnivora,Panthera onca,Panthera,onca,NT,NEAR THREATENED,2017,https://www.iucnre
 Carnivora,Panthera pardus,Panthera,pardus,VU,VULNERABLE,2025,https://www.iucnredlist.org/species/15954/286153337,
 Artiodactyla,Cervus elaphus,Cervus,elaphus,LC,LEAST CONCERN,2018,https://www.iucnredlist.org/species/55997072/142404453,
 Artiodactyla,Cervus nippon,Cervus,nippon,LC,LEAST CONCERN,2015,https://www.iucnredlist.org/species/41788/22155877,
-Artiodactyla,Sus scrofa domestica,Sus,scrofa,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/41775/44141833,
+Artiodactyla,Sus scrofa domestica,Sus,scrofa,,UNKNOWN,,,Domestic form; IUCN assesses only wild Sus scrofa
 Rodentia,Apodemus agrarius,Apodemus,agrarius,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/1888/115057408,
 Rodentia,Apodemus flavicollis,Apodemus,flavicollis,LC,LEAST CONCERN,2021,https://www.iucnredlist.org/species/1892/197269879,
 Rodentia,Apodemus sylvaticus,Apodemus,sylvaticus,LC,LEAST CONCERN,2021,https://www.iucnredlist.org/species/1904/197270811,
