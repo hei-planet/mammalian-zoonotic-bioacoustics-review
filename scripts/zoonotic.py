@@ -65,6 +65,7 @@ def standardize_virus_category(virus: str) -> str:
         for term in [
             "bacterial",
             "tuberculosis",
+            "mycobacterium",
             "leptospira",
             "bartonella",
             "leshmania",
