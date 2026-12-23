@@ -5,7 +5,7 @@ description = "Study data, quality assessments, notebooks and analysis scripts f
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "geopandas==0.14.4",
+    "geopandas>=1.1,<1.2",
     "ipykernel>=6.29,<7",
     "kaleido==0.2.1",
     "matplotlib>=3.8,<4",
@@ -14,7 +14,9 @@ dependencies = [
     "notebook>=7,<8",
     "numpy>=1.26,<3",
     "pandas>=2.2,<3",
+    "pillow>=10,<14",
     "plotly==5.24.1",
+    "pyogrio>=0.11,<1",
     "scipy>=1.12,<2",
     "seaborn>=0.13,<1",
 ]

@@ -10,7 +10,15 @@ The [systematic-review protocol is registered on OSF](https://doi.org/10.17605/O
 
 ## Reproduce the results
 
-**Requirements:** Python 3.10+; internet access for the initial notebook dependency installation. No API key is required for the standard offline analysis.
+**Requirements:** [uv](https://docs.astral.sh/uv/getting-started/installation/) (0.13.15 or newer recommended) and internet access for initial dependency installation. The project requires Python 3.12 or later and defaults to Python 3.12 via `.python-version`. No API key is required for the standard offline analysis. Dependencies are declared in `pyproject.toml` and pinned in `uv.lock`.
+
+Install or synchronise the locked project environment:
+
+```bash
+uv sync --locked
+```
+
+This creates or updates the project-local `.venv/`; manual virtual-environment activation and pip installation are not needed. To use Python 3.14 explicitly, run `uv sync --locked --python 3.14` and set `UV_PYTHON=3.14` when running the scripts.
 
 From a checkout of this repository:
 
@@ -49,30 +57,21 @@ The repository includes three notebooks:
 bash scripts/run_figures.sh
 ```
 
-This creates an isolated `.venv/`, installs `requirements-notebooks.txt`, runs the three notebooks, and exports their displayed Matplotlib/Plotly figures into `results/figures/`. The generated PNG/HTML figures and notebook-cell manifests are **local outputs** and are intentionally excluded from Git so anyone can regenerate them.
+The script uses `uv run --locked` to execute the three notebooks in the project environment and exports their displayed Matplotlib/Plotly figures into `results/figures/`. The generated PNG/HTML figures and notebook-cell manifests are **local outputs** and are intentionally excluded from Git so anyone can regenerate them.
 
-For manual execution:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-notebooks.txt
-python scripts/export_notebook_figures.py
-```
-
-**Python 3.14 / Arch Linux (Omarchy):** The notebook dependencies use GeoPandas 1.1 and Pyogrio rather than Fiona. The original Natural Earth boundaries are bundled under `data/reference/naturalearth_lowres/`, so the geographic figure still runs offline. On Linux x86-64, installation can be restricted to prebuilt wheels to avoid compiling GDAL:
+For manual execution or opening Jupyter:
 
 ```bash
-python -m pip install --only-binary=:all: -r requirements-notebooks.txt
+uv run --locked python scripts/export_notebook_figures.py
+uv run --locked jupyter notebook
 ```
 
-If you previously encountered a missing `gdal-config` error, pull the updated repository and rerun the requirements installation in your existing virtual environment.
+**Arch Linux/Omarchy:** GeoPandas uses Pyogrio rather than Fiona, and the original Natural Earth boundaries are bundled under `data/reference/naturalearth_lowres/`. If you want to prohibit source builds on a supported wheel platform, use `uv sync --locked --no-build`.
 
 For a single notebook:
 
 ```bash
-.venv/bin/python scripts/export_notebook_figures.py \
-  --notebook 03_results_and_figures.ipynb
+bash scripts/run_figures.sh --notebook 03_results_and_figures.ipynb
 ```
 
 The notebook exporter captures plots displayed by notebook cells. The number of files is **not** necessarily the number of final manuscript figures: exploratory and duplicate plots can be present, and some defined plots are not displayed. Use each notebook's `manifest.json` to locate the originating cells and compare the generated outputs to the manuscript.
@@ -97,6 +96,9 @@ data/
 notebooks/              # 3 reproducible analysis notebooks
 figures/                # Figures saved by notebook 03 (Fig…, Supp…, Other…)
 scripts/                # Validation, table generation, figure export, plot helpers and IUCN test
+pyproject.toml          # Project dependencies and tooling configuration
+uv.lock                 # Locked reproducible dependency versions
+.python-version         # Default Python version
 results/tables/         # 6 reproducible descriptive tables, plus the Supplementary I table from notebook 03
 docs/                   # Data provenance, extraction codebook and quality rubric
 ```
@@ -121,4 +123,4 @@ Licenses selected by the authors: **MIT** for software and notebook code ([LICEN
 
 ### Review-derived macro-averages
 
-The updated extraction and Supplementary G1 include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.
+The updated extraction and Supplementary G1 include explicitly marked review-calculated macro metrics where complete class-level results or matching test confusion matrices are available, without imputing missing classes. Run `uv run --locked python scripts/macro_metrics.py` to reproduce/check the calculations. See [the audit and source locations](docs/macro_average_audit.md). These descriptive values do not make results directly comparable across different tasks, splits, averaging conventions, or datasets.

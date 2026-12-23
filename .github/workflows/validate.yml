@@ -7,11 +7,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
-          python-version: '3.11'
+          version: '0.13.15'
+          require-checksums: true
+      - name: Install locked dependencies
+        run: uv sync --locked --no-dev
       - name: Check repository file selection
-        run: python scripts/check_release_candidate.py
+        run: uv run --locked --no-dev python scripts/check_release_candidate.py
       - name: Verify frozen input checksums
         run: sha256sum -c data/SHA256SUMS
       - name: Validate source tables and regenerate summaries
