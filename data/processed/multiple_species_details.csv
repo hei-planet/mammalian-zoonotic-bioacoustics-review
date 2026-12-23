@@ -1,5 +1,5 @@
 id,Title,Authors,Year,DOI/Link,Taxa Order,Species
-3,Improving acoustic species identification using data augmentation within a deep learning framework,"Macisaac  J., Newson  S., Ashton-Butt  A., Pearce  H., Milner  B.",2024,https://doi.org/10.1016/j.ecoinf.2024.102851,Rodentia,"Brown rat (Rattus rattus)
+3,Improving acoustic species identification using data augmentation within a deep learning framework,"MacIsaac  J., Newson  S., Ashton-Butt  A., Pearce  H., Milner  B.",2024,https://doi.org/10.1016/j.ecoinf.2024.102851,Rodentia; Eulipotyphla,"Brown rat (Rattus rattus)
 Harvest mouse (Micromys minutus)
 Black rat (Rattus norvegicus)
 Yellow necked mouse (Apodemus flavicollis)
@@ -30,7 +30,7 @@ Evening bat (Nycticeius humeralis)
 Tri-colored bat (Perimyotis subflavus)"
 11,Bat2Web: A Framework for Real-Time Classification of Bat Species Echolocation Signals Using Audio Sensor Data,"Mahbub  T., Bhagwagar  A., Chand  P., Zualkernan  I., Judas  J., Dghaym  D.",2024,https://doi.org/10.3390/s24092899,Chiroptera,"Rhinopoma muscatellum
 Taphozous perforatus
-Pipistrellus kuhli
+Pipistrellus kuhlii
 Rhyneptesicus nasutus
 Eptesicus bottae
 Rousettus aegyptiacus
@@ -74,7 +74,7 @@ Rhinolophus perditus
 Tadarida latouchei
 Vespertilio murinus
 Vespertilio sinensis"
-14,Bioacoustic classification of a small dataset of mammalian vocalisations using deep learning,"Manriquez  P. R., Kotz  S. A., Ravignani  A., de Boer  B.",2024,https://doi.org/10.1080/09524622.2024.2354468,Primates; Carnivora; Treeshrew,"Human infants
+14,Bioacoustic classification of a small dataset of mammalian vocalisations using deep learning,"Manriquez  P. R., Kotz  S. A., Ravignani  A., de Boer  B.",2024,https://doi.org/10.1080/09524622.2024.2354468,Primates; Carnivora; Scandentia,"Human infants
 Dogs (Canis familiaris)
 Chimpanzees (Pan troglodytes)
 Tree shrews (Tupaia belangeri)."

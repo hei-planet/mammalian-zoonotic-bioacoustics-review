@@ -20,10 +20,10 @@ Plots under the notebook's *Others* heading (`figures/Other_*`) are not part of 
 
 **Figure 3 and Supplementary E2** count unique publication-level method/feature combinations rather than treating repeated species datasets as separate publications. A publication can contribute several combinations, so flow totals are not the number of studies. The associations reflect co-reporting within each extraction entry, not proof that each combination was tested independently.
 
-**Supplementary F** uses one row per study from the quality assessment, normalized by each domain's maximum score, and excludes id 21 (Leonid & Jayaparvathy 2022, discarded from the review). The boxplot uses standard 1.5-IQR whiskers, and every study is shown as a point.
+**Supplementary F** uses one row per included study (23) from the quality assessment, normalized by each domain's maximum score. The boxplot uses standard 1.5-IQR whiskers, and every study is shown as a point.
 
 **Supplementary G1** has 24 extraction entries from 23 publications; the two Dufourq (2022) datasets are kept separate. § marks values the review calculated from class-wise results or a matching confusion matrix; other values keep their original definitions. See the [macro-average audit](macro_average_audit.md) for the calculation and source of each marked value.
 
-**Supplementary H** uses the IUCN Red List statuses saved in `data/derived/species_list_with_iucn_status.csv` (one row per species), retrieved from the IUCN Red List API v4. The live Red List changes over time, so current statuses can differ from this snapshot. Never substitute unverified status counts.
+**Supplementary H** uses the IUCN Red List statuses saved in `data/derived/species_list_with_iucn_status.csv` (one row per species), retrieved from the IUCN Red List API v4. The ten bats that Alipek (2023) classified only as members of species groups (*Myotis*, *Plecotus* and nyctaloid bats) were added later from the IUCN Red List global checklist (version 2026-07-28, doi:10.48580/d4775) as published on GBIF; their `source` is the GBIF record and their assessment year is not recorded. The live Red List changes over time, so current statuses can differ from this snapshot. Never substitute unverified status counts.
 
 **Supplementary I** lists, per continent, the studies, recording datasets and species covered, next to the number of extant wild terrestrial mammal species from the Mammal Diversity Database v2.5 (`data/processed/mdd_species_by_region.csv`).

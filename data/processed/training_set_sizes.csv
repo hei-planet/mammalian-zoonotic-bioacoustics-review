@@ -1,7 +1,7 @@
 study,order,train,validation,test,unit,unit_type,classes,augmented,derived,shared,note
 Jeantet 2023,Primates,16414,"6,905 windows",35 audio files (~57 h),4-s spectrogram windows,window,2,False,False,a,Subset of the Dufourq et al. (2021) gibbon recordings
 Salem 2024,Artiodactyla,2305,768 clips,768 clips,Sound clips from anomaly-based segmentation,event,2,False,False,,
-MacIsaac 2024,Rodentia,19200,"2,400 samples","2,400 samples",1-s samples,window,12,False,False,,"12-class experiment (1,600 per class); final model has 20 classes (18 species + 2 non-target)"
+MacIsaac 2024,Several orders,19200,"2,400 samples","2,400 samples",1-s samples,window,12,False,False,,"12-class experiment (1,600 per class); final model has 20 classes (18 species + 2 non-target)"
 Dufourq 2022 (lemurs),Primates,5000,Not reported,Annotated test files,Spectrogram segments,window,2,True,False,,"Built from 25 to 200 presence examples, augmented to balance 2,500 absence segments"
 Dufourq 2022 (gibbons),Primates,6000,Not reported,Annotated test files,Spectrogram segments,window,2,True,False,a,"Built from 25 to 200 presence examples, augmented to balance 3,000 absence segments"
 Dufourq 2021,Primates,11394,"7,598 windows","25,920 windows (9 recordings)",10-s windows,window,2,True,False,a,Augmented presence and absence segments; test windows not augmented
