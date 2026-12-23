@@ -60,6 +60,14 @@ python -m pip install -r requirements-notebooks.txt
 python scripts/export_notebook_figures.py
 ```
 
+**Python 3.14 / Arch Linux (Omarchy):** The notebook dependencies use GeoPandas 1.1 and Pyogrio rather than Fiona. The original Natural Earth boundaries are bundled under `data/reference/naturalearth_lowres/`, so the geographic figure still runs offline. On Linux x86-64, installation can be restricted to prebuilt wheels to avoid compiling GDAL:
+
+```bash
+python -m pip install --only-binary=:all: -r requirements-notebooks.txt
+```
+
+If you previously encountered a missing `gdal-config` error, pull the updated repository and rerun the requirements installation in your existing virtual environment.
+
 For a single notebook:
 
 ```bash
