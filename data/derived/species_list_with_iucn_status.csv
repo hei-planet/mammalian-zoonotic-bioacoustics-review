@@ -12,10 +12,10 @@ Primates,Varecia variegata,Varecia,variegata,CR,CRITICALLY ENDANGERED,2020,https
 Chiroptera,Asellia tridens,Asellia,tridens,LC,LEAST CONCERN,2017,https://www.iucnredlist.org/species/80221529/21975715,
 Chiroptera,Barbastella barbastellus,Barbastella,barbastellus,NT,NEAR THREATENED,2016,https://www.iucnredlist.org/species/2553/22029285,
 Chiroptera,Barbastella pacifica,Barbastella,pacifica,,UNKNOWN,,,No latest global assessment found
-Chiroptera,Eptesicus bottae,Eptesicus,bottae,,UNKNOWN,,,404 Client Error: Not Found for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Eptesicus&species_name=bottae
+Chiroptera,Eptesicus bottae,Eptesicus,bottae,LC,LEAST CONCERN,,https://www.gbif.org/species/188400388,
 Chiroptera,Eptesicus fuscus,Eptesicus,fuscus,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/7928/22118197,
-Chiroptera,Eptesicus japonensis,Eptesicus,japonensis,,UNKNOWN,,,404 Client Error: Not Found for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Eptesicus&species_name=japonensis
-Chiroptera,Eptesicus nilssonii,Eptesicus,nilssonii,,UNKNOWN,,,404 Client Error: Not Found for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Eptesicus&species_name=nilssonii
+Chiroptera,Eptesicus japonensis,Eptesicus,japonensis,VU,VULNERABLE,,https://www.gbif.org/species/324234451,
+Chiroptera,Eptesicus nilssonii,Eptesicus,nilssonii,LC,LEAST CONCERN,,https://www.gbif.org/species/176681052,
 Chiroptera,Eptesicus serotinus,Eptesicus,serotinus,LC,LEAST CONCERN,,https://www.gbif.org/species/258095131,
 Chiroptera,Hipposideros turpis,Hipposideros,turpis,EN,ENDANGERED,2019,https://www.iucnredlist.org/species/80224148/22099660,
 Chiroptera,Hypsugo alaschanicus,Hypsugo,alaschanicus,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/136560/21995360,
@@ -61,8 +61,8 @@ Chiroptera,Pipistrellus pygmaeus,Pipistrellus,pygmaeus,LC,LEAST CONCERN,2016,htt
 Chiroptera,Plecotus auritus,Plecotus,auritus,LC,LEAST CONCERN,,https://www.gbif.org/species/176681229,
 Chiroptera,Plecotus austriacus,Plecotus,austriacus,NT,NEAR THREATENED,,https://www.gbif.org/species/176681235,
 Chiroptera,Plecotus sacrimontis,Plecotus,sacrimontis,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/136664/209550809,
-Chiroptera,Rhinolophus cornutus cornutus,Rhinolophus,cornutus,LR/nt,UNKNOWN,1996,https://www.iucnredlist.org/species/19534/8957242,
-Chiroptera,Rhinolophus cornutus orii,Rhinolophus,cornutus,LR/nt,UNKNOWN,1996,https://www.iucnredlist.org/species/19534/8957242,
+Chiroptera,Rhinolophus cornutus cornutus,Rhinolophus,cornutus,NT,NEAR THREATENED,,https://www.gbif.org/species/258094175,
+Chiroptera,Rhinolophus cornutus orii,Rhinolophus,cornutus,NT,NEAR THREATENED,,https://www.gbif.org/species/258094175,
 Chiroptera,Rhinolophus ferrumequinum,Rhinolophus,ferrumequinum,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/19517/21973253,
 Chiroptera,Rhinolophus perditus,Rhinolophus,perditus,EN,ENDANGERED,2020,https://www.iucnredlist.org/species/85707170/85707174,
 Chiroptera,Rhinolophus pumilus,Rhinolophus,pumilus,,UNKNOWN,,,No latest global assessment found
@@ -82,7 +82,7 @@ Carnivora,Panthera onca,Panthera,onca,NT,NEAR THREATENED,2017,https://www.iucnre
 Carnivora,Panthera pardus,Panthera,pardus,VU,VULNERABLE,2025,https://www.iucnredlist.org/species/15954/286153337,
 Artiodactyla,Cervus elaphus,Cervus,elaphus,LC,LEAST CONCERN,2018,https://www.iucnredlist.org/species/55997072/142404453,
 Artiodactyla,Cervus nippon,Cervus,nippon,LC,LEAST CONCERN,2015,https://www.iucnredlist.org/species/41788/22155877,
-Artiodactyla,Sus scrofa,Sus,scrofa,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/41775/44141833,
+Artiodactyla,Sus scrofa domestica,Sus,scrofa,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/41775/44141833,
 Rodentia,Apodemus agrarius,Apodemus,agrarius,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/1888/115057408,
 Rodentia,Apodemus flavicollis,Apodemus,flavicollis,LC,LEAST CONCERN,2021,https://www.iucnredlist.org/species/1892/197269879,
 Rodentia,Apodemus sylvaticus,Apodemus,sylvaticus,LC,LEAST CONCERN,2021,https://www.iucnredlist.org/species/1904/197270811,
@@ -99,6 +99,6 @@ Eulipotyphla,Crocidura leucodon,Crocidura,leucodon,LC,LEAST CONCERN,2021,https:/
 Eulipotyphla,Crocidura russula,Crocidura,russula,LC,LEAST CONCERN,2021,https://www.iucnredlist.org/species/29652/197503499,
 Eulipotyphla,Crocidura suaveolens,Crocidura,suaveolens,LC,LEAST CONCERN,2023,https://www.iucnredlist.org/species/221735459/221735673,
 Eulipotyphla,Neomys fodiens,Neomys,fodiens,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/29658/115170106,
-Eulipotyphla,Sorex araneus,Sorex,araneus,,UNKNOWN,,,429 Client Error: Too Many Requests for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Sorex&species_name=araneus
-Eulipotyphla,Sorex minutus,Sorex,minutus,,UNKNOWN,,,429 Client Error: Too Many Requests for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Sorex&species_name=minutus
-Scandentia,Tupaia belangeri,Tupaia,belangeri,,UNKNOWN,,,429 Client Error: Too Many Requests for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Tupaia&species_name=belangeri
+Eulipotyphla,Sorex araneus,Sorex,araneus,LC,LEAST CONCERN,,https://www.gbif.org/species/176666808,
+Eulipotyphla,Sorex minutus,Sorex,minutus,LC,LEAST CONCERN,,https://www.gbif.org/species/176666821,
+Scandentia,Tupaia belangeri,Tupaia,belangeri,LC,LEAST CONCERN,,https://www.gbif.org/species/176667546,
