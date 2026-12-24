@@ -1,25 +1,25 @@
 study,countries,region,dataset,n_species,species
 Jeantet 2023,CHN,Asia,"Hainan gibbon, Bawangling",1,Nomascus hainanus
 Salem 2024,JPN,Asia,"Sika deer, Japan",1,Cervus nippon
-MacIsaac 2024,GBR;BLR;LTU,Europe,UK small mammals,18,
+MacIsaac 2024,GBR;BLR;LTU,Europe,UK small mammals,18,Rattus rattus;Micromys minutus;Rattus norvegicus;Apodemus flavicollis;Apodemus sylvaticus;Mus musculus;Sorex araneus;Arvicola amphibius;Sorex minutus;Muscardinus avellanarius;Crocidura leucodon;Apodemus agrarius;Microtus agrestis;Crocidura russula;Glis glis;Crocidura suaveolens;Neomys fodiens;Dryomys nitedula
 Dufourq 2022,MDG,Africa,"Ruffed lemur, Mangevo",1,Varecia variegata
 Dufourq 2022,CHN,Asia,"Hainan gibbon, Bawangling",1,Nomascus hainanus
 Dufourq 2021,CHN,Asia,"Hainan gibbon, Bawangling",1,Nomascus hainanus
 Owens 2024,IDN,Asia,Bornean white-bearded gibbon,1,Hylobates albibarbis
 Ravaglia 2023,MDG,Africa,"Indri, Madagascar",1,Indri indri
 Ruan 2022,CHN,Asia,"Hainan gibbon, Bawangling",1,Nomascus hainanus
-Tabak 2022,USA,North America,US bat surveys,10,
+Tabak 2022,USA,North America,US bat surveys,11,Eptesicus fuscus;Lasionycteris noctivagans;Lasiurus borealis;Lasiurus cinereus;Myotis grisescens;Myotis lucifugus;Myotis sodalis;Myotis septentrionalis;Myotis leibii;Nycticeius humeralis;Perimyotis subflavus
 Clink 2023,MYS,Asia,"Northern grey gibbon, Danum",1,Hylobates funereus
-Mahbub 2024,ARE,Asia,UAE bats,8,
+Mahbub 2024,ARE,Asia,UAE bats,8,Rhinopoma muscatellum;Taphozous perforatus;Pipistrellus kuhlii;Rhyneptesicus nasutus;Eptesicus bottae;Rousettus aegyptiacus;Myotis emarginatus;Asellia tridens
 Alipek 2023,DEU,Europe,German bats,17,Pipistrellus pipistrellus;Pipistrellus nathusii;Pipistrellus pygmaeus;Nyctalus noctula;Barbastella barbastellus;Myotis bechsteinii;Myotis daubentonii;Myotis myotis;Myotis mystacinus;Myotis nattereri;Myotis brandtii;Plecotus auritus;Plecotus austriacus;Nyctalus leisleri;Eptesicus serotinus;Eptesicus nilssonii;Vespertilio murinus
 Manriquez 2024,,Not specified,Affective calls,3,Canis familiaris;Pan troglodytes;Tupaia belangeri
-Pellegrini 2021,CMR,Africa,"ComParE primates, Cameroon",4,Pan troglodytes;Mandrillus sphinx;Cercocebus torquatus;Cercopithecus sp.
-Muller 2021,CMR,Africa,"ComParE primates, Cameroon",4,Pan troglodytes;Mandrillus sphinx;Cercocebus torquatus;Cercopithecus sp.
+Pellegrini 2021,CMR,Africa,"ComParE primates, Cameroon",3,Pan troglodytes;Mandrillus sphinx;Cercocebus torquatus
+Muller 2021,CMR,Africa,"ComParE primates, Cameroon",3,Pan troglodytes;Mandrillus sphinx;Cercocebus torquatus
 Bandara 2023,,Not specified,Felid sound archive,4,Panthera pardus;Neofelis nebulosa;Panthera leo;Panthera onca
-Pann 2024,KOR,Asia,"Pig farms, Korea",1,Sus scrofa domesticus
+Pann 2024,KOR,Asia,"Pig farms, Korea",1,Sus scrofa domestica
 Tzirakis 2020,MYS,Asia,"Mueller's gibbon, SAFE",1,Hylobates muelleri
 Avots 2022,LVA,Europe,"Red deer, Latvia",1,Cervus elaphus
 Batist 2024,MDG,Africa,"Ruffed lemur, Mangevo",1,Varecia variegata
 Jung 2023,USA,North America,"Coyote, USA",1,Canis latrans
 Sossover 2024,USA,North America,Sierra Nevada canids,2,Canis lupus;Canis latrans
-Kobayashi 2021,JPN;KOR,Asia,Japanese bats,30,
+Kobayashi 2021,JPN;KOR,Asia,Japanese bats,29,Barbastella pacifica;Eptesicus japonensis;Eptesicus nilssonii;Hipposideros turpis;Hypsugo alaschanicus;Miniopterus fuliginosus;Miniopterus fuscus;Murina hilgendorfi;Murina ryukyuana;Murina ussuriensis;Myotis bombinus;Myotis frater;Myotis gracilis;Myotis ikonnikovi;Myotis macrodactylus;Myotis petax;Myotis pruinosus;Myotis rufoniger;Myotis yanbarensis;Nyctalus aviator;Pipistrellus abramus;Plecotus sacrimontis;Rhinolophus cornutus;Rhinolophus ferrumequinum;Rhinolophus pumilus;Rhinolophus perditus;Tadarida latouchei;Vespertilio murinus;Vespertilio sinensis

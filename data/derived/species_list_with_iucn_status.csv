@@ -1,6 +1,5 @@
 order,scientific_name,genus,species,status,status_desc,year,source,error
 Primates,Cercocebus torquatus,Cercocebus,torquatus,EN,ENDANGERED,2019,https://www.iucnredlist.org/species/4201/154210757,
-Primates,Cercopithecus spp.,Cercopithecus,spp.,,UNKNOWN,,,404 Client Error: Not Found for url: https://api.iucnredlist.org/api/v4/taxa/scientific_name?genus_name=Cercopithecus&species_name=spp.
 Primates,Hylobates albibarbis,Hylobates,albibarbis,EN,ENDANGERED,2020,https://www.iucnredlist.org/species/39879/17967053,
 Primates,Hylobates funereus,Hylobates,funereus,EN,ENDANGERED,2020,https://www.iucnredlist.org/species/39890/17990856,
 Primates,Hylobates muelleri,Hylobates,muelleri,EN,ENDANGERED,2020,https://www.iucnredlist.org/species/39888/17990934,
@@ -61,8 +60,7 @@ Chiroptera,Pipistrellus pygmaeus,Pipistrellus,pygmaeus,LC,LEAST CONCERN,2016,htt
 Chiroptera,Plecotus auritus,Plecotus,auritus,LC,LEAST CONCERN,,https://www.gbif.org/species/176681229,
 Chiroptera,Plecotus austriacus,Plecotus,austriacus,NT,NEAR THREATENED,,https://www.gbif.org/species/176681235,
 Chiroptera,Plecotus sacrimontis,Plecotus,sacrimontis,LC,LEAST CONCERN,2019,https://www.iucnredlist.org/species/136664/209550809,
-Chiroptera,Rhinolophus cornutus cornutus,Rhinolophus,cornutus,NT,NEAR THREATENED,,https://www.gbif.org/species/258094175,
-Chiroptera,Rhinolophus cornutus orii,Rhinolophus,cornutus,NT,NEAR THREATENED,,https://www.gbif.org/species/258094175,
+Chiroptera,Rhinolophus cornutus,Rhinolophus,cornutus,NT,NEAR THREATENED,,https://www.gbif.org/species/258094175,
 Chiroptera,Rhinolophus ferrumequinum,Rhinolophus,ferrumequinum,LC,LEAST CONCERN,2016,https://www.iucnredlist.org/species/19517/21973253,
 Chiroptera,Rhinolophus perditus,Rhinolophus,perditus,EN,ENDANGERED,2020,https://www.iucnredlist.org/species/85707170/85707174,
 Chiroptera,Rhinolophus pumilus,Rhinolophus,pumilus,,UNKNOWN,,,No latest global assessment found

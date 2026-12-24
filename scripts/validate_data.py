@@ -142,6 +142,22 @@ def validate():
     missing = [h for h in extracted[0] if h not in defined]
     if missing:
         errors.append("Missing columns from extraction codebook: " + ", ".join(missing))
+    # Taxonomic coverage: one row per named species under the review convention.
+    species = read(ROOT / "data/derived/species_list_with_iucn_status.csv")
+    expected = {"Chiroptera": 63, "Rodentia": 12, "Primates": 9,
+                "Carnivora": 7, "Eulipotyphla": 6, "Artiodactyla": 3,
+                "Scandentia": 1}
+    names = {r["scientific_name"] for r in species}
+    if len(species) != 101 or len(names) != 101 or Counter(r["order"] for r in species) != expected:
+        errors.append("Expected 101 unique named taxa across seven orders")
+    geo = read(DATA / "study_geography.csv")
+    regional_names = {x for r in geo for x in r["species"].split(";") if x}
+    if regional_names != names or any(len(set(r["species"].split(";"))) != int(r["n_species"]) for r in geo):
+        errors.append("Regional species lists/counts differ from canonical taxon list")
+    host = read(ROOT / "data/derived/host_status_counts_from_manuscript.csv")
+    host_totals = {r["order"]: sum(int(v) for k, v in r.items() if k != "order") for r in host}
+    if host_totals != expected:
+        errors.append("Manuscript host-status totals differ from species list")
     # PRISMA counts are maintained separately from extracted study records.
     # No public database dumps, linked full texts or ASReview archives are distributed.
     return (
